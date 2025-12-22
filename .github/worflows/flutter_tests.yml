@@ -1,4 +1,4 @@
-name: Flutter automation tests
+name: Flutter automation
 
 on:
   push:
