@@ -2,7 +2,7 @@ name: Flutter Integration Tests
 
 on:
   push:
-    branches: [ LQB-26 ]
+    branches: [ LQB-27 ]
   pull_request:
 
 permissions:
