@@ -1,0 +1,38 @@
+name: Flutter Integration Tests
+
+on:
+  push:
+    branches: [ LQB-26 ]
+  pull_request:
+
+permissions:
+  contents: write
+
+jobs:
+  integration-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Setup Flutter
+      uses: subosito/flutter-action@v2
+      with:
+        flutter-version: '3.38.4'
+
+    - name: Run tests
+      run: flutter test
+
+    - name: Generate Allure report
+      if: always()
+      run: |
+          allure generate -o ./allure-report ./allure-results
+
+    - name: Deploy report to gh-pages-report branch
+      if: always()
+      uses: peaceiris/actions-gh-pages@v3
+      with:
+        github_token: ${{ secrets.GH_PAT }}
+        publish_branch: test-results
+        publish_dir: allure-report
