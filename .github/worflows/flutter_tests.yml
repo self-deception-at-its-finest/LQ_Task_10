@@ -21,18 +21,25 @@ jobs:
       with:
         flutter-version: '3.38.4'
 
+    - name: Install Allure
+      run: |
+        sudo apt-add-repository ppa:qameta/allure -y
+        sudo apt-get update
+        sudo apt-get install allure -y
+
     - name: Run tests
       run: flutter test
 
     - name: Generate Allure report
       if: always()
       run: |
+          mkdir -p ./allure-results
           allure generate -o ./allure-report ./allure-results
 
-    - name: Deploy report to gh-pages-report branch
+    - name: Deploy report to gh-pages branch
       if: always()
       uses: peaceiris/actions-gh-pages@v3
       with:
         github_token: ${{ secrets.GH_PAT }}
         publish_branch: test-results
-        publish_dir: allure-report
+        publish_dir: ./allure-report
